@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-190755-46E1-AlekseyevA191873",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\ge 3$, consider the $n\\times n$ matrices with entries in $\\{0,1\\}$. A rectangle of ones consists of four ones at the intersections of two distinct rows and two distinct columns. The rows and columns may be nonconsecutive.\n\nLet $D(n)$ be the largest number of ones attained by a matrix with no rectangle of ones and with every entry on the main diagonal equal to zero (A191873). Let $Z(n)$ be the largest number of ones attained by a matrix with no rectangle of ones, with arbitrary main diagonal (A072567). Let $K(n)$ be the least feasible count in A001197. Among integer counts satisfying $0\\le k\\le n^2$, take the least one for which every matrix with exactly $k$ ones has a rectangle of ones. Show that these extrema and the forcing count are attained and that\n$$D(n)=Z(n)=K(n)-1.$$",
+          "title": "Alekseyev’s zero-main-diagonal Zarankiewicz conjecture (OEIS A191873)",
+          "value": "The equality shows that forbidding ones on the main diagonal leaves the square Zarankiewicz maximum unchanged in every dimension $n\\ge 3$. It also identifies the exact number of ones that forces a rectangle."
+        },
+        "zh": {
+          "statement": "对任意整数 $n\\ge 3$，考虑元素取自 $\\{0,1\\}$ 的 $n\\times n$ 方阵。全 1 矩形指两条不同的行和两条不同的列的四个交点都等于 1。所选的行或列可以不相邻。\n\n令 $D(n)$ 为主对角线全为 0 且不含全 1 矩形的方阵所能达到的最大 1 的个数（A191873）。令 $Z(n)$ 为主对角线任意且不含全 1 矩形的方阵所能达到的最大 1 的个数（A072567）。令 $K(n)$ 为满足 $0\\le k\\le n^2$ 且使每个恰有 $k$ 个 1 的方阵都含有全 1 矩形的最小整数（A001197）。证明这两个最大值与最小强制计数均能达到，并且\n$$D(n)=Z(n)=K(n)-1.$$",
+          "title": "Alekseyev 零主对角线扎兰凯维奇猜想（OEIS A191873）",
+          "value": "该等式说明在每个 $n\\ge 3$ 的维数中，禁止主对角线上出现 1 不改变方阵的扎兰凯维奇极大值，并给出强制出现全 1 矩形的精确计数阈值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Max Alekseyev"
+        ],
+        "locator": "A191873 revision 36, COMMENTS, the sentence beginning “Conjecture” signed Max Alekseyev, 29 January 2022. “per above comment” refers to Don Knuth’s comment of 13 August 2014.",
+        "path": "README.md",
+        "prior_credit": "R. H. Hardin and N. J. A. Sloane authored the sequence entry in 2011. Don Knuth’s 2014 comment gives the value at $n=8$ using an example of Guy (1967, p. 130). Max Alekseyev stated the general equality in 2022. The cited TrureTuring theorem proves the full equality for every $n\\ge 3$, including attainment and minimality of the forcing count.",
+        "revision": "abc2004fdf589a0cfbac2e6a72eeac4bcfa4fd60",
+        "sha256": "4329d80f671a7d0cab43d5174c7eb8bd77fb818ff57be660c0570edb6a32f255"
+      },
+      "state": "preparing",
+      "target_digest": "95882bfba68eb3acfabf8369680ae04d058f70ee453dbd7134ad0cd71b569547"
+    }
+  }
 }

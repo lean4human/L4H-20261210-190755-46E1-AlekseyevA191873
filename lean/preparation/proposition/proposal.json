@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $n\\ge 3$, consider the $n\\times n$ matrices with entries in $\\{0,1\\}$.",
+      "id": "dimension",
+      "lean_fragment": "∀ (n : ℕ), 3 ≤ n → ∃ (d k : ℕ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A rectangle of ones consists of four ones at the intersections of two distinct rows and two distinct columns. The rows and columns may be nonconsecutive.",
+      "id": "rectangle",
+      "lean_fragment": "∃ (i i' j j' : Fin n), i ≠ i' ∧ j ≠ j' ∧\n    M i j = 1 ∧ M i j' = 1 ∧ M i' j = 1 ∧ M i' j' = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The two row indices must be distinct from each other, and so must the two column indices. Row indices and column indices may coincide with one another.",
+      "id": "index-independence",
+      "lean_fragment": "∃ (i i' j j' : Fin n), i ≠ i' ∧ j ≠ j'",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $D(n)$ be the largest number of ones attained by a matrix with no rectangle of ones and with every entry on the main diagonal equal to zero (A191873).",
+      "id": "diagonal-maximum",
+      "lean_fragment": "def A191873Target.diagonalWeights (n : ℕ) : Set ℕ :=\n  {w | ∃ (M : Matrix (Fin n) (Fin n) (Fin 2)),\n    ¬ A191873Target.HasRectangle M ∧ (∀ (i : Fin n), M i i = 0) ∧ ((Finset.univ : Finset (Fin n × Fin n)).filter\n      (fun ij => M ij.1 ij.2 = 1)).card = w}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $Z(n)$ be the largest number of ones attained by a matrix with no rectangle of ones, with arbitrary main diagonal (A072567).",
+      "id": "unrestricted-maximum",
+      "lean_fragment": "d = SimpleGraph.zarankiewicz n n 2 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $K(n)$ be the least feasible count in A001197. Among integer counts satisfying $0\\le k\\le n^2$, take the least one for which every matrix with exactly $k$ ones has a rectangle of ones.",
+      "id": "forcing-threshold",
+      "lean_fragment": "def A191873Target.forcingCounts (n : ℕ) : Set ℕ :=\n  {k | k ≤ n * n ∧ ∀ (M : Matrix (Fin n) (Fin n) (Fin 2)),\n    ((Finset.univ : Finset (Fin n × Fin n)).filter\n      (fun ij => M ij.1 ij.2 = 1)).card = k → A191873Target.HasRectangle M}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The forcing count must be physically realizable, so it is bounded above by $n^2$.",
+      "id": "feasible-count",
+      "lean_fragment": "{k | k ≤ n * n ∧ ∀ (M : Matrix (Fin n) (Fin n) (Fin 2)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that these extrema and the forcing count are attained and that\n$$D(n)=Z(n)=K(n)-1.$$",
+      "id": "attainment-and-equality",
+      "lean_fragment": "∀ (n : ℕ), 3 ≤ n → ∃ (d k : ℕ),\n    IsGreatest (A191873Target.diagonalWeights n) d ∧\n    IsLeast (A191873Target.forcingCounts n) k ∧\n    d = SimpleGraph.zarankiewicz n n 2 2 ∧ d + 1 = k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-abc2004fdf589a0cfbac2e6a72eeac4bcfa4fd60",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses the source’s two equalities as one attained greatest avoiding weight, one least feasible forcing count, equality with the unrestricted graph extremal number, and the exact successor relation. The fixed Trureturing declaration proves all four conjuncts for every permitted dimension.",
+      "credit": "Max Alekseyev proposed the conjecture on 29 January 2022 in OEIS A191873, revision 36, archive line 26. Sequence authors R. H. Hardin and N. J. A. Sloane supplied the definition. Don Knuth’s 2014 comment cites Guy’s 1967 dimension-eight example and suggests arbitrary diagonal patterns. The pinned Trureturing result is the later complete proof of the conjecture.",
+      "motivation": "The problem asks whether a main diagonal of zeros can coexist with the unrestricted square binary Zarankiewicz maximum in every dimension at least three, and identifies the corresponding minimum rectangle-forcing count.",
+      "statement": "For every integer $n\\ge 3$, consider the $n\\times n$ matrices with entries in $\\{0,1\\}$. A rectangle of ones consists of four ones at the intersections of two distinct rows and two distinct columns. The rows and columns may be nonconsecutive.\n\nLet $D(n)$ be the largest number of ones attained by a matrix with no rectangle of ones and with every entry on the main diagonal equal to zero (A191873). Let $Z(n)$ be the largest number of ones attained by a matrix with no rectangle of ones, with arbitrary main diagonal (A072567). Let $K(n)$ be the least feasible count in A001197. Among integer counts satisfying $0\\le k\\le n^2$, take the least one for which every matrix with exactly $k$ ones has a rectangle of ones. Show that these extrema and the forcing count are attained and that\n$$D(n)=Z(n)=K(n)-1.$$",
+      "title": "Alekseyev’s zero-main-diagonal Zarankiewicz conjecture (OEIS A191873)"
+    },
+    "zh": {
+      "contribution": "冻结命题将原文双重等式表达为达界的对角线受限最大权重及最小可行强制计数，前者等于无对角限制的图论极值，后者恰为前者加一。固定上游声明证明了全部允许维数的四个合取条件。",
+      "credit": "Max Alekseyev 于 2022 年 1 月 29 日在 OEIS A191873 评论栏提出此猜想，固定第 36 版原文第 26 行。数列作者为 R. H. Hardin 与 N. J. A. Sloane。Don Knuth 于 2014 年引用 Guy 1967 年的八阶例子，并提出更一般的对角模式方向。固定 Trureturing 声明是该猜想的后续完整解答。",
+      "motivation": "本题考察对每个不小于三的维数，限制方阵主对角线全零是否仍能达到无全一矩形二元方阵的最大权重，并确定强制出现全一矩形的最小计数。",
+      "statement": "对任意整数 $n\\ge 3$，考虑元素取自 $\\{0,1\\}$ 的 $n\\times n$ 方阵。全 1 矩形指两条不同的行和两条不同的列的四个交点都等于 1。所选的行或列可以不相邻。\n\n令 $D(n)$ 为主对角线全为 0 且不含全 1 矩形的方阵所能达到的最大 1 的个数（A191873）。令 $Z(n)$ 为主对角线任意且不含全 1 矩形的方阵所能达到的最大 1 的个数（A072567）。令 $K(n)$ 为满足 $0\\le k\\le n^2$ 且使每个恰有 $k$ 个 1 的方阵都含有全 1 矩形的最小整数（A001197）。证明这两个最大值与最小强制计数均能达到，并且\n$$D(n)=Z(n)=K(n)-1.$$",
+      "title": "Alekseyev 零主对角线扎兰凯维奇猜想（OEIS A191873）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-190755-46E1-AlekseyevA191873",
+  "review_scope": {
+    "boundary_cases": "The outer bound includes n=3, and the original equality is asserted only from that dimension onward. All feasible counts from zero through n*n remain in the candidate range. The successor equality guarantees the threshold is positive.",
+    "correspondence": {
+      "conclusion": "For each dimension the proposition requires both natural witnesses, membership and the correct order properties, equality with the unrestricted maximum, and the successor relation giving the source’s minus-one equality.",
+      "correspondence": "The actual publication request matches the revision-one stored content, the English manuscript statement and assumptions, and the exact Lean bytes. Its Chinese translation preserves the same mathematical conditions. The fixed upstream definitions and claim match after renaming the local declarations.",
+      "definitions": "Archive lines 8–13 define the binary square matrix with zero main diagonal and the four-corner obstruction. The unrestricted maximum and forcing threshold follow the supporting quotes in fixed Blueprint Definitions 1.1 and 1.3 and the original Knuth comment at lines 15 and 25.",
+      "hypotheses": "The domain consists of every natural dimension at least three. The row and column pairs are distinct independently, and counts are nonnegative and physically feasible. All matrix-level restrictions are internal to their respective sets.",
+      "reviewer": "site-review-SS5brx_gzjbH7W8uE18BrFn26DhNg7N6tgqMedzChUI",
+      "scope": "The frozen target covers the full Alekseyev 2022 conjecture. Knuth’s 2014 arbitrary-diagonal-pattern suggestion and the dossier’s A072567 symmetric-extremizer lead have separate scope. The latter requires its exact external original wording before registration.",
+      "source_statement": "OEIS A191873 revision 36, archived line 26, states the general equality of A191873, A072567 and A001197 minus one for every n at least three, signed Max Alekseyev on 29 January 2022."
+    },
+    "dependencies": "The target imports Mathlib and explicitly defines both attainable sets and the obstruction. Fixed upstream matrixGraph_free and extremizer justify the meaning and attainment of SimpleGraph.zarankiewicz n n 2 2. The provided Solution.lean invokes the full result with identical predicate expansions. Elaboration and proof verification remain with the topic CI.",
+    "domains": "Rows and columns vary independently over Fin n, entries over Fin 2 and weights over natural numbers. Two distinct rows and two distinct columns suffice to express an arbitrary four-corner rectangle.",
+    "nonvacuity": "The all-zero matrix gives an avoiding weight. All physically feasible counts have binary-matrix realizations, and the all-one matrix at n*n forces a rectangle for n at least three. IsGreatest and IsLeast expressly require membership.",
+    "preparer": "site-publication-abc2004fdf589a0cfbac2e6a72eeac4bcfa4fd60",
+    "reviewer": "site-review-SS5brx_gzjbH7W8uE18BrFn26DhNg7N6tgqMedzChUI",
+    "source_sha256": "4329d80f671a7d0cab43d5174c7eb8bd77fb818ff57be660c0570edb6a32f255",
+    "target_digest": "95882bfba68eb3acfabf8369680ae04d058f70ee453dbd7134ad0cd71b569547"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Max Alekseyev"
+    ],
+    "locator": "A191873 revision 36, COMMENTS, the sentence beginning “Conjecture” signed Max Alekseyev, 29 January 2022. “per above comment” refers to Don Knuth’s comment of 13 August 2014.",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin and N. J. A. Sloane authored the sequence entry in 2011. Don Knuth’s 2014 comment gives the value at $n=8$ using an example of Guy (1967, p. 130). Max Alekseyev stated the general equality in 2022. The cited TrureTuring theorem proves the full equality for every $n\\ge 3$, including attainment and minimality of the forcing count.",
+    "revision": "abc2004fdf589a0cfbac2e6a72eeac4bcfa4fd60",
+    "sha256": "4329d80f671a7d0cab43d5174c7eb8bd77fb818ff57be660c0570edb6a32f255"
+  },
+  "source_digest": "4329d80f671a7d0cab43d5174c7eb8bd77fb818ff57be660c0570edb6a32f255",
+  "sources": {
+    "README.md": {
+      "sha256": "4329d80f671a7d0cab43d5174c7eb8bd77fb818ff57be660c0570edb6a32f255"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Four ones in any two distinct rows and any two distinct columns. -/\ndef A191873Target.HasRectangle {n : ℕ} (M : Matrix (Fin n) (Fin n) (Fin 2)) : Prop :=\n  ∃ (i i' j j' : Fin n), i ≠ i' ∧ j ≠ j' ∧\n    M i j = 1 ∧ M i j' = 1 ∧ M i' j = 1 ∧ M i' j' = 1\n\n/-- Attained weights with no rectangle and all main-diagonal entries zero. -/\ndef A191873Target.diagonalWeights (n : ℕ) : Set ℕ :=\n  {w | ∃ (M : Matrix (Fin n) (Fin n) (Fin 2)),\n    ¬ A191873Target.HasRectangle M ∧ (∀ (i : Fin n), M i i = 0) ∧ ((Finset.univ : Finset (Fin n × Fin n)).filter\n      (fun ij => M ij.1 ij.2 = 1)).card = w}\n\n/-- Physically possible entry counts that force a rectangle in every binary matrix. -/\ndef A191873Target.forcingCounts (n : ℕ) : Set ℕ :=\n  {k | k ≤ n * n ∧ ∀ (M : Matrix (Fin n) (Fin n) (Fin 2)),\n    ((Finset.univ : Finset (Fin n × Fin n)).filter\n      (fun ij => M ij.1 ij.2 = 1)).card = k → A191873Target.HasRectangle M}\n\n/-- Alekseyev's conjecture in OEIS A191873: for every n at least three,\nthe diagonal-constrained extremum equals the unrestricted Zarankiewicz number\nand is one less than the least number of entries forcing a rectangle.\nThe extrema and threshold must exist; they are not extra hypotheses. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 3 ≤ n → ∃ (d k : ℕ),\n    IsGreatest (A191873Target.diagonalWeights n) d ∧\n    IsLeast (A191873Target.forcingCounts n) k ∧\n    d = SimpleGraph.zarankiewicz n n 2 2 ∧ d + 1 = k\n",
+    "state": "preparing",
+    "target_digest": "95882bfba68eb3acfabf8369680ae04d058f70ee453dbd7134ad0cd71b569547"
+  },
+  "target_id": "proposition"
+}

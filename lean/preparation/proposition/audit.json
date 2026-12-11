@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension three is included. Dimensions zero, one and two lie outside the conjecture as stated by Alekseyev.",
+      "clause": "dimension",
+      "conclusion": "For each permitted dimension the target requires natural-number witnesses for the extrema and the threshold.",
+      "definitions": "Fin n supplies exactly n row indices and n column indices, while Fin 2 supplies exactly the two binary entries.",
+      "dependencies": "The target imports Mathlib for the natural numbers, finite index types, matrices, and order predicates used in the statement.",
+      "hypotheses": "The sole outer size restriction is 3 ≤ n. All integers satisfying the source restriction are natural numbers.",
+      "nonvacuity": "The admissible domain includes every n from three onward and admits binary matrices, including the all-zero matrix.",
+      "quantifiers": "The conjecture universally quantifies over every integer n at least three. The witnesses d and k are chosen for each such n.",
+      "scope_and_credit": "This is the exact general range in Max Alekseyev’s signed OEIS A191873 comment of 29 January 2022, archived line 26.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The selected indices in a single pair cannot coincide. Cross-pair equality is allowed even when an intersection is on the main diagonal.",
+      "clause": "rectangle",
+      "conclusion": "The predicate holds precisely when the four selected entries are ones, so its negation is the rectangle-avoiding condition.",
+      "definitions": "HasRectangle requires four one-valued entries at the Cartesian product of the selected two rows and two columns.",
+      "dependencies": "The predicate uses only Fin n, Matrix and Fin 2, together with equality and the indicated existential conjunction.",
+      "hypotheses": "The row pair and the column pair must each be distinct. There is no adjacency requirement or cross-pair disjointness constraint.",
+      "nonvacuity": "In every permitted dimension the all-one matrix exhibits this pattern and the all-zero matrix avoids it.",
+      "quantifiers": "The existential quantifier chooses any two row indices and any two column indices in Fin n independently.",
+      "scope_and_credit": "A191873 NAME and COMMENTS, archive lines 8–13, give the four-corner forbidden pattern. Hardin and Sloane authored the entry in 2011.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Even in dimension three there are admissible choices of both pairs, including choices with common row-column numerals.",
+      "clause": "index-independence",
+      "conclusion": "All configurations meeting these two inequalities and the four entry equalities are detected by HasRectangle.",
+      "definitions": "The two inequalities concern separate pairs. An equal numeral in different index roles represents a row-column intersection on the diagonal.",
+      "dependencies": "The propositional definition reads matrix values via two separate finite index arguments, with no ordering restriction.",
+      "hypotheses": "The only pairwise inequalities required are i ≠ i′ and j ≠ j′. Row-column coincidences remain permitted.",
+      "nonvacuity": "For n at least three one can select distinct indices 0 and 1 in each of the two independent roles.",
+      "quantifiers": "Four independently quantified finite indices represent two rows and two columns in the same square dimension.",
+      "scope_and_credit": "The frozen assumption clarifies the nonconsecutive four-corner pattern displayed at archive lines 9–13 and quoted in Blueprint Definition 1.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The all-zero matrix gives weight zero, and each weight is finite with at most n*n positions. The n=3 case is within the requested range.",
+      "clause": "diagonal-maximum",
+      "conclusion": "The target expressly requires IsGreatest of diagonalWeights at d, yielding an attained weight and an upper bound for every other attainable weight.",
+      "definitions": "The filtered cardinality counts exactly those ordered row-column positions with entry one. IsGreatest in the target assigns D(n) to this attainable set.",
+      "dependencies": "The explicit finite-position filter implements the number of ones, and Mathlib IsGreatest supplies membership and the upper-bound property.",
+      "hypotheses": "Each witnessing matrix avoids all-one rectangles and has every main-diagonal entry zero. No restriction on off-diagonal entries beyond binary values and avoidance is imposed.",
+      "nonvacuity": "The zero matrix witnesses membership of zero in diagonalWeights. IsGreatest requires an actual member as well as maximality.",
+      "quantifiers": "The attainable set uses an existential binary square matrix for each weight and a universal diagonal-zero condition over all i.",
+      "scope_and_credit": "The definition is A191873 NAME at archive line 8, by the sequence’s authors. The equality involving this extremum is Alekseyev’s line 26 conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All permitted finite dimensions have an attainable unrestricted maximum, including n=3. The zero matrix supplies an avoiding matrix.",
+      "clause": "unrestricted-maximum",
+      "conclusion": "The frozen equality d = SimpleGraph.zarankiewicz n n 2 2 equates the attained diagonal maximum and the unrestricted extremal number.",
+      "definitions": "The bipartite graph has one vertex for each row and column and one edge per one-entry. Forbidding a K(2,2) copy is equivalent to avoiding a four-ones rectangle.",
+      "dependencies": "The fixed upstream matrixGraph_free at lines 409–411 and extremizer at lines 442–464 identify the Mathlib graph maximum with the matrix maximum. The target uses the same Mathlib constant.",
+      "hypotheses": "Both bipartition sizes are n, and both forbidden complete-bipartite part sizes are two. No diagonal constraint enters this graph extremum.",
+      "nonvacuity": "The collection of avoiding matrices is finite and nonempty. The fixed upstream extremizer declaration explicitly exhibits a matrix attaining the graph maximum.",
+      "quantifiers": "Z(n) ranges over all binary square matrices without a rectangle, regardless of their main-diagonal pattern.",
+      "scope_and_credit": "A072567 NAME is quoted in fixed Blueprint Definition 1.1 commentary, line 19, and Knuth’s original A191873 comment line 15 describes the unrestricted count. The full A072567 entry was unavailable in the supplied original archive.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Count zero is represented by the all-zero matrix and cannot force a rectangle. Count n*n belongs to the forcing set for n at least three because every entry then equals one.",
+      "clause": "forcing-threshold",
+      "conclusion": "IsLeast of forcingCounts at k requires a feasible forcing count attained in the set and below every other feasible forcing count.",
+      "definitions": "In Fin 2 the nonzero entries are precisely ones. The cardinality test and HasRectangle express Hasler’s nonzero-entry and all-nonzero two-by-two submatrix wording.",
+      "dependencies": "The definition uses Mathlib finite-cardinality filters and the identical HasRectangle predicate. The fixed upstream weight_encoding and result lines 499–509 connect the threshold to attained avoiding weights.",
+      "hypotheses": "The candidate k is nonnegative by type and at most n*n by explicit conjunction. The matrix count is exactly k rather than a different count condition.",
+      "nonvacuity": "For every k from zero to n*n one can select k of the n*n positions to be ones. The upper bound rules out quantification over an unrealizable count.",
+      "quantifiers": "For each candidate natural k, every binary square matrix with exactly k ones must satisfy HasRectangle. IsLeast selects the least member of this set.",
+      "scope_and_credit": "Hasler’s A001197 COMMENTS of 28 September 2021 is quoted in Blueprint Definition 1.3, line 43. Knuth explicitly describes the shifted forcing count in archived A191873 lines 15 and 25. The full A001197 entry was unavailable.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The range includes both zero and n*n. Counts above n*n cannot belong to the set, since binary matrices have only n*n positions.",
+      "clause": "feasible-count",
+      "conclusion": "A least forcing count witness must satisfy the physical count bound alongside the universal forcing property.",
+      "definitions": "The total number of positions in Fin n × Fin n is n squared, which is the maximum possible number of ones.",
+      "dependencies": "The finite matrix index types determine the number of positions and the natural bound uses ordinary natural multiplication.",
+      "hypotheses": "The upper bound on k is part of membership in forcingCounts and is used when the proposition asserts IsLeast.",
+      "nonvacuity": "Within the count interval a binary support of any selected cardinality exists. The forcing condition therefore has actual matrices to test.",
+      "quantifiers": "The feasible count k ranges over the natural numbers satisfying the displayed upper bound for the chosen dimension n.",
+      "scope_and_credit": "The feasibility clarification formalizes the OEIS minimum-number interpretation preserved in the Blueprint and the archived Knuth line 25. It is an explicit part of the fixed upstream claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Count k is at least one by d+1=k, so natural-number subtraction has the source meaning. Every dimension starting at three is required.",
+      "clause": "attainment-and-equality",
+      "conclusion": "The target requires d equal to Z(n) and d+1 equal to k. This is equivalent to the two equalities D(n)=Z(n)=K(n)-1 for the positive feasible threshold.",
+      "definitions": "D(n) and K(n) are expressed by IsGreatest and IsLeast, and Z(n) by the fixed graph extremal constant with its attained matrix interpretation.",
+      "dependencies": "Fixed upstream claim lines 57–82 coincide with the frozen predicates and proposition after renaming. The theorem result at lines 466–509 proves that entire claim.",
+      "hypotheses": "Only the dimension bound is assumed at the outer level. Existence of both extrema and the forcing count is a proof obligation expressed through the witnesses.",
+      "nonvacuity": "The witnesses must be members of their respective sets, and the unrestricted maximum is attained on the finite nonempty family of avoiding matrices.",
+      "quantifiers": "Every natural dimension satisfying 3 ≤ n must admit witnesses d and k simultaneously, with all four stated conjuncts.",
+      "scope_and_credit": "Max Alekseyev proposed the entire double equality at A191873 line 26 on 29 January 2022. Knuth’s any-pattern suggestion at line 15 is broader. The Trureturing proof is credited through reference 6 with role prior-solution.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1a88146965d63747b93d7120c4d2e2743065da8acf8fc4da9da7efd81024f076",
+  "repository": "lean4human/L4H-20261210-190755-46E1-AlekseyevA191873",
+  "reviewer_operation": "site-review-SS5brx_gzjbH7W8uE18BrFn26DhNg7N6tgqMedzChUI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The entire 35-line archived A191873 revision 36 was read. Its NAME and forbidden pattern at lines 8–13, Knuth’s earlier comment at lines 14–25, and Alekseyev’s exact conjecture at line 26 determine the frozen statement. The fixed Blueprint reproduces the referenced A072567 and A001197 definitions, and the original comment independently confirms the unrestricted maximum and one-count shift. The frozen target includes all dimensions, the exact obstruction, zero-diagonal and unrestricted extrema, the attainable least feasible forcing count, and both equalities. It assigns credit to Alekseyev and the later complete Trureturing proof. Knuth’s more general suggested direction is separately recorded. Full cross-reference entries and the precise original symmetric-extremizer question remain archival gaps. The frozen README and Target substrings are matched clause by clause.",
+  "source_digest": "4329d80f671a7d0cab43d5174c7eb8bd77fb818ff57be660c0570edb6a32f255",
+  "target_id": "proposition"
+}
